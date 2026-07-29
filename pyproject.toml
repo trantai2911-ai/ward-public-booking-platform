@@ -1,0 +1,30 @@
+[project]
+name = "vneid-ward-booking-platform"
+version = "1.0.0"
+description = "Nền tảng Đặt lịch hẹn và Điều phối Hành chính công cấp Phường/Xã Enterprise Platform"
+readme = "README.md"
+requires-python = ">=3.13"
+
+[tool.uv.workspace]
+members = ["apps/backend"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I", "N", "UP", "PL", "RUF"]
+ignore = []
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+ignore_missing_imports = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra -q --strict-markers"
+testpaths = ["apps/backend/tests"]
+python_files = ["test_*.py", "*_test.py"]

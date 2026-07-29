@@ -1,0 +1,22 @@
+{
+  "name": "vneid-ward-booking-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nền tảng Đặt lịch hẹn và Điều phối Hành chính công cấp Phường/Xã (Tích hợp VNeID OIDC)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "bootstrap": "python scripts/bootstrap.py",
+    "dev:frontend": "pnpm --filter frontend dev",
+    "build:frontend": "pnpm --filter frontend build",
+    "test:frontend": "pnpm --filter frontend test",
+    "storybook": "pnpm --filter frontend storybook",
+    "lint": "pnpm --recursive run lint",
+    "health": "python scripts/verify_repo_health.py"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3"
+  }
+}
